@@ -438,6 +438,16 @@ try {
   );
 }
 
+function LoginRouteHandler() {
+  const { openLoginModal } = useAuthModal();
+
+  useEffect(() => {
+    openLoginModal();
+  }, [openLoginModal]);
+
+  return <Navigate to="/profile" replace />;
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   const navType = useNavigationType();
@@ -513,6 +523,7 @@ function AppContent() {
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/profile" element={<Profile />} />
+              <Route path="/login" element={<LoginRouteHandler />} />
               <Route path="/wishlist" element={<Navigate to="/profile" state={{ activeTab: 'wishlist' }} replace />} />
               <Route path="/admin/*" element={<Admin />} />
               <Route path="/combo/:bundleId" element={<BundleLanding />} />

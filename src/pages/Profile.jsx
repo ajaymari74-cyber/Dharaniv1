@@ -229,53 +229,66 @@ export default function Profile() {
     // Scroll to top
     window.scrollTo(0, 0);
 
-    // Fetch user from localStorage
-    const storedUser = localStorage.getItem('user');
+    const syncUserFromStorage = (autoPromptLogin = false) => {
+      const storedUser = localStorage.getItem('user');
 
-    if (storedUser) {
-      try {
-        const parsed = JSON.parse(storedUser);
+      if (storedUser) {
+        try {
+          const parsed = JSON.parse(storedUser);
 
-        // If the user is an admin, clear their local storage and redirect to the dashboard
-        if (parsed.mobile === 'admin' || parsed.is_admin || parsed.user?.role === 'admin') {
-          localStorage.removeItem('user');
-          window.location.href = '/admin';
-          return;
-        }
+          // If the user is an admin, clear their local storage and redirect to the dashboard
+          if (parsed.mobile === 'admin' || parsed.is_admin || parsed.user?.role === 'admin') {
+            localStorage.removeItem('user');
+            window.location.href = '/admin';
+            return;
+          }
 
-        setUserData(parsed);
-        const actualUser = parsed.user || parsed;
-        if (actualUser && actualUser.id) {
-          fetch(`${API_BASE_URL}/customers/${actualUser.id}/`, {
-            headers: { 'ngrok-skip-browser-warning': 'true' }
-          }).then(res => res.json()).then(customerData => {
-            let backendUser = customerData;
-            if (Array.isArray(backendUser) && backendUser.length > 0) backendUser = backendUser[0];
-            if (backendUser && (backendUser.email || backendUser.name)) {
-              const merged = { ...actualUser, ...backendUser, id: actualUser.id };
-              const updatedData = { ...parsed, user: merged };
-              localStorage.setItem('user', JSON.stringify(updatedData));
-              setUserData(updatedData);
-            }
-          }).catch(() => { });
+          setUserData(parsed);
+          const actualUser = parsed.user || parsed;
+          if (actualUser && actualUser.id) {
+            fetch(`${API_BASE_URL}/customers/${actualUser.id}/`, {
+              headers: { 'ngrok-skip-browser-warning': 'true' }
+            }).then(res => res.json()).then(customerData => {
+              let backendUser = customerData;
+              if (Array.isArray(backendUser) && backendUser.length > 0) backendUser = backendUser[0];
+              if (backendUser && (backendUser.email || backendUser.name)) {
+                const merged = { ...actualUser, ...backendUser, id: actualUser.id };
+                const updatedData = { ...parsed, user: merged };
+                localStorage.setItem('user', JSON.stringify(updatedData));
+                setUserData(updatedData);
+              }
+            }).catch(() => { });
 
-          // Fetch fresh addresses from database on mount
-          fetchUserAddresses(actualUser.id);
-
-
-          loadOrders(actualUser.id);
-        } else {
+            // Fetch fresh addresses from database on mount
+            fetchUserAddresses(actualUser.id);
+            loadOrders(actualUser.id);
+          } else {
+            setLoadingOrders(false);
+          }
+        } catch (e) {
+          console.error("Failed to parse user data", e);
           setLoadingOrders(false);
         }
-      } catch (e) {
-        console.error("Failed to parse user data", e);
+      } else {
+        setUserData(null);
+        setOrders([]);
         setLoadingOrders(false);
+        if (autoPromptLogin && typeof openLoginModal === 'function') {
+          openLoginModal();
+        }
       }
-    } else {
-      // If no user found, redirect to login
-      navigate('/login');
-    }
-  }, [navigate]);
+    };
+
+    syncUserFromStorage(true);
+
+    const handleAuthChange = () => syncUserFromStorage(false);
+    window.addEventListener('user-login-status-changed', handleAuthChange);
+    window.addEventListener('storage', handleAuthChange);
+    return () => {
+      window.removeEventListener('user-login-status-changed', handleAuthChange);
+      window.removeEventListener('storage', handleAuthChange);
+    };
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem('user');
@@ -1310,13 +1323,9 @@ export default function Profile() {
                   <span>{addAllMessage.text}</span>
                   {addAllMessage.type === 'success' && (
                     <button
-                      onClick={() => navigate('/profile', { state: { activeTab: 'cart' } })}
+                      type="button"
+                      onClick={() => navigate('/cart')}
                       style={{ background: 'transparent', border: '1px solid #10b981', color: '#10b981', padding: '4px 10px', borderRadius: '4px', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 600 }}
-                      onClickCapture={(e) => {
-                        e.preventDefault();
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                        setTimeout(() => setAddAllMessage(null), 3000);
-                      }}
                     >
                       View Cart
                     </button>

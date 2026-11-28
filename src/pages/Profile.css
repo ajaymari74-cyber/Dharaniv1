@@ -1341,6 +1341,12 @@
   }
 }
 
+@media (max-width: 768px) {
+  .profile-page-wrapper {
+    padding: 96px 14px calc(92px + env(safe-area-inset-bottom, 0px)) 14px !important;
+  }
+}
+
 .btn-review-order {
   background: #f0fdf4;
   color: #16a34a;

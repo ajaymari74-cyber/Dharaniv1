@@ -514,6 +514,7 @@ export default function Navbar() {
           <div 
             className="mobile-scroll-logo-wrap" 
             onClick={() => navigate('/')} 
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') navigate('/'); }}
             role="button" 
             tabIndex={0} 
             aria-label="Dharani Herbals Home"
@@ -561,24 +562,30 @@ export default function Navbar() {
             <div className="nav-icon-box"><Phone size={22} /></div>
             <span>{t('contact')}</span>
           </NavLink>
-          {user && (
-            <NavLink to="/profile" className="mobile-nav-link" onClick={toggleMobileMenu} style={{ transitionDelay: '0.3s' }}>
-              <div className="nav-icon-box">
-                {userInitial ? (
-                  <span className="mobile-nav-avatar">{userInitial}</span>
-                ) : (
-                  <User size={22} />
-                )}
-              </div>
-              <span>{t('myAccount')}</span>
-            </NavLink>
-          )}
           <NavLink
-            to={user ? '/profile' : '#'}
+            to="/profile"
+            className="mobile-nav-link"
+            onClick={toggleMobileMenu}
+            style={{ transitionDelay: '0.3s' }}
+          >
+            <div className="nav-icon-box">
+              {user && userInitial ? (
+                <span className="mobile-nav-avatar">{userInitial}</span>
+              ) : (
+                <User size={22} />
+              )}
+            </div>
+            <span>{t('myAccount')}</span>
+          </NavLink>
+          <NavLink
+            to="/profile"
             state={{ activeTab: 'wishlist' }}
             className="mobile-nav-link"
             onClick={(e) => {
-              if (!user) { e.preventDefault(); openLoginModal(); }
+              if (!user) {
+                e.preventDefault();
+                openLoginModal();
+              }
               toggleMobileMenu();
             }}
             style={{ transitionDelay: '0.35s' }}

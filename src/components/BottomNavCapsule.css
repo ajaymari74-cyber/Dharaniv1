@@ -64,6 +64,8 @@
     border: none !important;
     font-family: inherit !important;
     cursor: pointer !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
     -webkit-tap-highlight-color: transparent !important;
   }
 

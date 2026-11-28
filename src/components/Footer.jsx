@@ -90,7 +90,7 @@ export default function Footer() {
           <span className="separator">·</span>
           <Link to="/policies">POLICIES</Link>
           <span className="separator">·</span>
-          <Link to="#">FAQS</Link>
+          <Link to="/faqs">FAQS</Link>
         </div>
 
         {/* Contact Info (Inline) */}

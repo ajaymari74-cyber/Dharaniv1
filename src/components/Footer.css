@@ -198,7 +198,7 @@
     flex-direction: column;
     gap: 12px;
     position: relative;
-    z-index: 9999;
+    z-index: 2;
   }
   
   .footer-inline-links a {
@@ -206,7 +206,7 @@
     width: 100%;
     padding: 16px 20px;
     position: relative;
-    z-index: 999;
+    z-index: 2;
     cursor: pointer;
     touch-action: manipulation; /* Fixes tap delay/issues on iOS and Android */
   }

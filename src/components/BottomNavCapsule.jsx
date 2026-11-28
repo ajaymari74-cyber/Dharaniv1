@@ -7,12 +7,19 @@ import CategoriesDrawer from './CategoriesDrawer';
 import './BottomNavCapsule.css';
 
 export default function BottomNavCapsule() {
-  const { cartCount } = useCart();
+  const { cartCount, closeCart } = useCart();
   const { language, t } = useLanguage();
   const { isCategoriesOpen, closeCategories, toggleCategories } = useMobileNavScroll();
   const location = useLocation();
 
   const isCategoriesActive = isCategoriesOpen || (location.pathname === '/shop' && location.search.includes('category='));
+
+  const handleTabNavigation = () => {
+    closeCategories();
+    if (typeof closeCart === 'function') {
+      closeCart();
+    }
+  };
 
   return (
     <>
@@ -24,7 +31,8 @@ export default function BottomNavCapsule() {
           {/* 1. Home Button */}
           <NavLink
             to="/"
-            className={({ isActive }) => `bottom-nav-item ${isActive ? 'active' : ''}`}
+            onClick={handleTabNavigation}
+            className={({ isActive }) => `bottom-nav-item ${isActive && !isCategoriesOpen ? 'active' : ''}`}
             end
             aria-label={t('home') || 'Home'}
           >
@@ -35,7 +43,8 @@ export default function BottomNavCapsule() {
           {/* 2. Profile (My Account) Button */}
           <NavLink
             to="/profile"
-            className={({ isActive }) => `bottom-nav-item ${isActive ? 'active' : ''}`}
+            onClick={handleTabNavigation}
+            className={({ isActive }) => `bottom-nav-item ${isActive && !isCategoriesOpen ? 'active' : ''}`}
             aria-label={language === 'ta' ? 'சுயவிவரம்' : 'Profile'}
           >
             <User size={20} className="bottom-nav-icon" />
@@ -47,7 +56,8 @@ export default function BottomNavCapsule() {
           {/* 3. Cart Button */}
           <NavLink
             to="/cart"
-            className={({ isActive }) => `bottom-nav-item ${isActive ? 'active' : ''}`}
+            onClick={handleTabNavigation}
+            className={({ isActive }) => `bottom-nav-item ${isActive && !isCategoriesOpen ? 'active' : ''}`}
             aria-label={t('cart') || 'Cart'}
           >
             <div className="bottom-nav-icon-wrap">
