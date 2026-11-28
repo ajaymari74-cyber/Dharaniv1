@@ -227,9 +227,9 @@ export const ProductCard = memo(({ product, index = 0 }) => {
     const { naturalWidth, naturalHeight } = e.currentTarget;
     if (!naturalWidth || !naturalHeight) return;
     const ratio = naturalWidth / naturalHeight;
-    // Standard/square/studio photos (including 3:4 soap boxes and 1:1 jars) fill the frame edge-to-edge cleanly;
-    // only extreme aspect ratios fall back to full-frame contain + ambient backdrop so nothing is ever cropped.
-    setUseAmbientContain(ratio < 0.65 || ratio > 1.52);
+    // Studio product photos (including 9:16 soap shots with top/bottom backdrop and 1:1 jars) fill the frame edge-to-edge cleanly;
+    // only extreme aspect ratios fall back to contain + ambient backdrop so nothing important is cropped.
+    setUseAmbientContain(ratio < 0.48 || ratio > 1.75);
   };
 
   return (
@@ -243,60 +243,6 @@ export const ProductCard = memo(({ product, index = 0 }) => {
     >
       {/* 1. Top Image Section */}
       <div className="uc-img-section">
-        {/* Share Button (Outside on Card) */}
-        <button
-          type="button"
-          className={`uc-share-btn ${isShared ? 'is-shared' : ''}`}
-          onClick={handleShare}
-          title={isShared ? (language === 'ta' ? 'இணைப்பு நகலெடுக்கப்பட்டது!' : 'Link copied!') : (language === 'ta' ? 'பகிர்' : 'Share product')}
-          aria-label={language === 'ta' ? 'பகிர்' : 'Share product'}
-        >
-          {isShared ? (
-            <Check size={16} color="#ffffff" strokeWidth={2.5} />
-          ) : (
-            <Share2 size={16} color="#15803d" strokeWidth={2.2} />
-          )}
-        </button>
-
-        {/* Compare Button */}
-        <button
-          type="button"
-          className={`uc-compare-btn ${isInCompare(product.id) ? 'is-active' : ''}`}
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            toggleCompare(product);
-          }}
-          title={isInCompare(product.id) ? 'Remove from comparison' : 'Compare product'}
-          aria-pressed={isInCompare(product.id)}
-          aria-label={isInCompare(product.id) ? `Remove ${translatedName} from comparison` : `Compare ${translatedName}`}
-        >
-          {isInCompare(product.id) ? (
-            <Check size={16} color="#ffffff" strokeWidth={2.75} aria-hidden="true" />
-          ) : (
-            <ArrowLeftRight size={16} color="#0f766e" strokeWidth={2.2} aria-hidden="true" />
-          )}
-        </button>
-
-        <button
-          type="button"
-          className={`uc-wishlist-btn ${isInWishlist(product.id) ? 'is-active' : ''}`}
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            toggleWishlist(product);
-          }}
-          aria-label={isInWishlist(product.id) ? `Remove ${translatedName} from Wishlist` : `Add ${translatedName} to Wishlist`}
-        >
-          <Heart
-            size={18}
-            fill={isInWishlist(product.id) ? "#e11d48" : "none"}
-            color="#e11d48"
-            strokeWidth={isInWishlist(product.id) ? 0 : 2.2}
-            aria-hidden="true"
-          />
-        </button>
-
         <Link
           to={`/product/${product.id}`}
           className={`uc-img-wrapper ${showAmbientContain ? 'is-ambient-contain' : ''}`}
@@ -368,6 +314,62 @@ export const ProductCard = memo(({ product, index = 0 }) => {
 
         {/* Divider */}
         <div className="uc-card-divider" />
+
+        {/* Quick Actions Bar (Compare, Share, Wishlist) — cleanly aligned, never overlaps image */}
+        <div className="uc-card-quick-actions" role="group" aria-label="Product quick actions">
+          <button
+            type="button"
+            className={`uc-action-pill uc-compare-btn ${isInCompare(product.id) ? 'is-active' : ''}`}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleCompare(product);
+            }}
+            title={isInCompare(product.id) ? 'Remove from comparison' : 'Compare product'}
+            aria-pressed={isInCompare(product.id)}
+            aria-label={isInCompare(product.id) ? `Remove ${translatedName} from comparison` : `Compare ${translatedName}`}
+          >
+            {isInCompare(product.id) ? (
+              <Check size={15} color="#ffffff" strokeWidth={2.75} aria-hidden="true" />
+            ) : (
+              <ArrowLeftRight size={15} color="#0f766e" strokeWidth={2.2} aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            className={`uc-action-pill uc-share-btn ${isShared ? 'is-shared' : ''}`}
+            onClick={handleShare}
+            title={isShared ? (language === 'ta' ? 'இணைப்பு நகலெடுக்கப்பட்டது!' : 'Link copied!') : (language === 'ta' ? 'பகிர்' : 'Share product')}
+            aria-label={language === 'ta' ? 'பகிர்' : 'Share product'}
+          >
+            {isShared ? (
+              <Check size={15} color="#ffffff" strokeWidth={2.5} aria-hidden="true" />
+            ) : (
+              <Share2 size={15} color="#15803d" strokeWidth={2.2} aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            className={`uc-action-pill uc-wishlist-btn ${isInWishlist(product.id) ? 'is-active' : ''}`}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleWishlist(product);
+            }}
+            title={isInWishlist(product.id) ? 'Remove from Wishlist' : 'Add to Wishlist'}
+            aria-label={isInWishlist(product.id) ? `Remove ${translatedName} from Wishlist` : `Add ${translatedName} to Wishlist`}
+          >
+            <Heart
+              size={15}
+              fill={isInWishlist(product.id) ? "#e11d48" : "none"}
+              color="#e11d48"
+              strokeWidth={isInWishlist(product.id) ? 0 : 2.2}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
 
         {/* Modern Ayurvedic Action & Pricing Box Column */}
         <div className="uc-bottom-box">

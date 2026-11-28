@@ -7,6 +7,7 @@ import SeoHead from '../components/SeoHead';
 import { formatProductPackSize, formatVariationLabel, formatProductDisplayName, formatCurrency } from '../utils/productFormatters';
 import { COMPANY_FACTS } from '../data/companyFacts';
 import { checkDeliveryPincode, isValidIndianPin } from '../utils/deliveryChecker';
+import SmartCartImage from '../components/SmartCartImage';
 import './Cart.css';
 
 export default function Cart() {
@@ -133,10 +134,9 @@ export default function Cart() {
                     <li key={uniqueItemId} className="cart-page-item">
                       <div className="cart-item-product">
                         <div className="cart-img-box">
-                          <img 
-                            src={item.image || '/logo.png'} 
+                          <SmartCartImage
+                            src={item.image || '/logo.png'}
                             alt={item.name}
-                            loading="lazy"
                             onError={(e) => {
                               e.currentTarget.onerror = null;
                               e.currentTarget.src = '/logo.png';

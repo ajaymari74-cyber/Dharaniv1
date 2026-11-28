@@ -5,6 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
 import { formatVariationLabel, formatProductPackSize, formatProductDisplayName, formatCurrency } from '../utils/productFormatters';
 import { COMPANY_FACTS } from '../data/companyFacts';
+import SmartCartImage from './SmartCartImage';
 import './CartDrawer.css';
 
 export default function CartDrawer() {
@@ -73,11 +74,10 @@ export default function CartDrawer() {
               {cartItems.map((item) => (
                 <li key={item.id} className="cart-item">
                   <div className="cart-item-img-wrapper">
-                    <img 
-                      src={item.image || '/logo.png'} 
-                      alt={item.name} 
+                    <SmartCartImage
+                      src={item.image || '/logo.png'}
+                      alt={item.name}
                       className="cart-item-img"
-                      loading="lazy"
                       onError={(e) => {
                         e.currentTarget.onerror = null;
                         e.currentTarget.src = '/logo.png';

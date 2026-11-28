@@ -337,19 +337,4 @@
     font-size: 0.8rem;
     padding: 5px 12px;
   }
-
-  /* Chatbot window positioning on mobile */
-  .chatbot-window {
-    position: fixed !important;
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
-    right: 12px !important;
-    left: 12px !important;
-    width: calc(100vw - 24px) !important;
-    max-width: 400px !important;
-    margin: 0 auto;
-    height: calc(100dvh - 110px) !important;
-    max-height: 560px !important;
-    border-radius: 20px !important;
-    z-index: 100005 !important;
-  }
 }

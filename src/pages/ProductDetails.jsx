@@ -277,6 +277,7 @@ export default function ProductDetails() {
   const hasValidReviews = totalReviews > 0;
 
   const [currentImgIndex, setCurrentImgIndex] = useState(0);
+  const [mediaRatios, setMediaRatios] = useState({});
 
   useEffect(() => {
     if (thumbRefs.current && thumbRefs.current[currentImgIndex]) {
@@ -425,6 +426,7 @@ export default function ProductDetails() {
   useEffect(() => {
     window.scrollTo(0, 0);
     setCurrentImgIndex(0);
+    setMediaRatios({});
     setQuantity(1);
     setActiveTab('description'); setCrmGalleryImages([]); setFetchedVariations([]); setFetchedKeyBenefits([]);
     let active = true;
@@ -950,6 +952,9 @@ export default function ProductDetails() {
     setCurrentImgIndex((prev) => Math.min(mediaItems.length - 1, prev + 1));
   };
 
+  const activeRatio = currentMedia?.type !== '3d' ? mediaRatios[currentImgIndex] : null;
+  const isPortraitMedia = Boolean(activeRatio && activeRatio < 0.92);
+
   return (
     <div className="pd-pro-wrapper">
       {productSeo && <SeoHead {...productSeo} />}
@@ -1035,7 +1040,8 @@ export default function ProductDetails() {
 
           {/* Main Media Container */}
           <div
-            className="pd-pro-main-image-container pd-nike-main-view"
+            className={`pd-pro-main-image-container pd-nike-main-view ${isPortraitMedia ? 'has-portrait-ratio' : ''}`}
+            style={activeRatio ? { '--pd-img-ratio': activeRatio } : undefined}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
@@ -1088,6 +1094,13 @@ export default function ProductDetails() {
                       loading={idx === 0 ? "eager" : "lazy"}
                       decoding="async"
                       referrerPolicy="no-referrer"
+                      onLoad={(e) => {
+                        const { naturalWidth, naturalHeight } = e.currentTarget;
+                        if (naturalWidth && naturalHeight) {
+                          const ratio = naturalWidth / naturalHeight;
+                          setMediaRatios((prev) => (prev[idx] === ratio ? prev : { ...prev, [idx]: ratio }));
+                        }
+                      }}
                       onError={(e) => {
                         
                         if (fallbackImg && e.target.src !== fallbackImg) {

@@ -104,10 +104,28 @@ export default function Chatbot({ isOpen: controlledIsOpen, setIsOpen: controlle
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, setIsOpen]);
+
   const navigate = useNavigate();
   const { products } = useProducts();
   const { addToCart } = useCart();
   const { wishlist } = useWishlist();
+
+  const handleViewProduct = (productId) => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 640) {
+      setIsOpen(false);
+    }
+    navigate(`/product/${productId}`);
+  };
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -353,7 +371,12 @@ export default function Chatbot({ isOpen: controlledIsOpen, setIsOpen: controlle
   return (
     <div className="chatbot-wrapper">
       {/* Chat Window */}
-      <div className={`chatbot-window ${isOpen ? 'open' : ''}`}>
+      <div
+        className={`chatbot-window ${isOpen ? 'open' : ''} ${hideTriggerButton ? 'embedded-window' : ''}`}
+        role="dialog"
+        aria-label="Dharani Assistant Chat"
+        aria-hidden={!isOpen}
+      >
         {/* Soft, dim, low-opacity watermark background */}
         <div className="chatbot-watermark-bg" aria-hidden="true">
           <img src={dharaniLeafLogo} alt="" className="chatbot-watermark-img" />
@@ -368,7 +391,7 @@ export default function Chatbot({ isOpen: controlledIsOpen, setIsOpen: controlle
               <span className="chatbot-status">Online</span>
             </div>
           </div>
-          <button className="chatbot-close-btn" onClick={() => setIsOpen(false)} aria-label="Close assistant">
+          <button type="button" className="chatbot-close-btn" onClick={() => setIsOpen(false)} aria-label="Close assistant">
             <X size={20} aria-hidden="true" />
           </button>
         </div>
@@ -376,7 +399,7 @@ export default function Chatbot({ isOpen: controlledIsOpen, setIsOpen: controlle
         <div className="chatbot-messages">
           {messages.map((msg) => (
             <div key={msg.id} className={`chat-bubble-wrapper ${msg.isUser ? 'user' : 'bot'}`}>
-              <div className="chat-bubble-content">
+              <div className={`chat-bubble-content ${msg.productsList && msg.productsList.length > 0 ? 'has-carousel' : ''}`}>
                 <div className="chat-bubble">
                   {msg.text}
                 </div>
@@ -391,11 +414,15 @@ export default function Chatbot({ isOpen: controlledIsOpen, setIsOpen: controlle
                         <span className="chat-product-price">{formatCurrency(msg.product.price)}</span>
                       </div>
                       <div className="chat-product-actions">
-                        <button className="chat-btn-know-more" onClick={() => navigate(`/product/${msg.product.id}`)}>
-                          <Info size={14} /> Know more
+                        <button
+                          type="button"
+                          className="chat-btn-know-more"
+                          onClick={() => handleViewProduct(msg.product.id)}
+                        >
+                          <Info size={14} aria-hidden="true" /> Know more
                         </button>
-                        <button className="chat-btn-add" onClick={() => addToCart(msg.product)}>
-                          <ShoppingCart size={14} /> ADD
+                        <button type="button" className="chat-btn-add" onClick={() => addToCart(msg.product)}>
+                          <ShoppingCart size={14} aria-hidden="true" /> ADD
                         </button>
                       </div>
                     </div>
@@ -418,11 +445,17 @@ export default function Chatbot({ isOpen: controlledIsOpen, setIsOpen: controlle
                           <span className="chat-product-price">{formatCurrency(p.price)}</span>
                         </div>
                         <div className="chat-product-actions">
-                          <button className="chat-btn-know-more" onClick={() => navigate(`/product/${p.id}`)}>
-                            <Info size={14} />
+                          <button
+                            type="button"
+                            className="chat-btn-know-more"
+                            onClick={() => handleViewProduct(p.id)}
+                            aria-label={`View details for ${formatProductDisplayName(p.name)}`}
+                            title="View product details"
+                          >
+                            <Info size={14} aria-hidden="true" />
                           </button>
-                          <button className="chat-btn-add" onClick={() => addToCart(p)}>
-                            <ShoppingCart size={14} /> ADD
+                          <button type="button" className="chat-btn-add" onClick={() => addToCart(p)}>
+                            <ShoppingCart size={14} aria-hidden="true" /> ADD
                           </button>
                         </div>
                       </div>

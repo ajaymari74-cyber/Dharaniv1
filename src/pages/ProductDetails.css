@@ -5176,13 +5176,14 @@
    PRODUCT DETAILS IMAGE STAGE FIX (Zero Cropping, Zero Extra Whitespace, All Screens)
    ========================================================================== */
 .pd-pro-main-image-container.pd-nike-main-view {
+  --pd-stage-max-h: 580px;
   width: 100% !important;
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
   aspect-ratio: auto !important;
   padding: 0 !important;
-  margin: 0 !important;
+  margin: 0 auto !important;
   background: #ffffff !important;
   border: 1px solid rgba(23, 61, 43, 0.1) !important;
   border-radius: 20px !important;
@@ -5193,6 +5194,11 @@
   justify-content: center !important;
 }
 
+.pd-pro-main-image-container.pd-nike-main-view.has-portrait-ratio {
+  width: min(100%, calc(var(--pd-stage-max-h) * var(--pd-img-ratio, 0.75))) !important;
+  aspect-ratio: var(--pd-img-ratio, auto) !important;
+}
+
 .pd-pro-main-image-container.pd-nike-main-view .pd-pro-image-track {
   position: relative !important;
   width: 100% !important;
@@ -5200,6 +5206,13 @@
   flex: 1 1 auto !important;
   min-height: 0 !important;
   display: block !important;
+}
+
+.pd-pro-main-image-container.pd-nike-main-view.has-portrait-ratio .pd-pro-image-track,
+.pd-pro-main-image-container.pd-nike-main-view.has-portrait-ratio .pd-pro-main-image-wrapper.active,
+.pd-pro-main-image-container.pd-nike-main-view.has-portrait-ratio .pd-pro-main-image {
+  height: 100% !important;
+  max-height: none !important;
 }
 
 .pd-pro-main-image-container.pd-nike-main-view .pd-pro-main-image-wrapper {
@@ -5269,6 +5282,7 @@
   }
 
   .pd-pro-main-image-container.pd-nike-main-view {
+    --pd-stage-max-h: 520px;
     width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
@@ -5278,6 +5292,11 @@
     border-radius: 16px !important;
     border: 1px solid rgba(23, 61, 43, 0.08) !important;
     box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04) !important;
+  }
+
+  .pd-pro-main-image-container.pd-nike-main-view.has-portrait-ratio {
+    width: min(100%, calc(var(--pd-stage-max-h) * var(--pd-img-ratio, 0.75))) !important;
+    aspect-ratio: var(--pd-img-ratio, auto) !important;
   }
 
   .pd-pro-main-image-container.pd-nike-main-view .pd-pro-main-image {
@@ -5303,6 +5322,10 @@
     padding: 12px !important;
     border-radius: 18px !important;
     gap: 16px !important;
+  }
+
+  .pd-pro-main-image-container.pd-nike-main-view {
+    --pd-stage-max-h: 480px;
   }
 
   .pd-pro-main-image-container.pd-nike-main-view .pd-pro-main-image {
@@ -5352,6 +5375,7 @@
   }
 
   .pd-pro-main-image-container.pd-nike-main-view {
+    --pd-stage-max-h: 440px;
     border-radius: 14px !important;
   }
 
