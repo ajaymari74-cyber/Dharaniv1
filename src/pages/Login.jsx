@@ -151,42 +151,11 @@ export default function Login() {
         setShowOtp(true);
         setSuccessMsg('OTP sent successfully to your mobile number.');
 
-        const receivedOtp = data.otp || data.data?.otp || data.code || data.user?.otp || data.otp_code;
-        const otpStr = receivedOtp ? String(receivedOtp).replace(/\D/g, '').slice(0, 6) : '';
-
-        const isMobile = isMobileDeviceOrView();
-
-        // ── Device Owner Detection ──
-        // Only the phone owner's number auto-fills on mobile view; any other number requires manual OTP.
-        let deviceOwnerMobile = '';
-        try {
-          deviceOwnerMobile = localStorage.getItem('dharani_phone_owner') || '';
-        } catch (e) {}
-
-        // If this phone hasn't registered its owner number yet, the first number entered becomes this phone's owner number
-        if (!deviceOwnerMobile && cleanMobile) {
-          deviceOwnerMobile = cleanMobile;
-          try {
-            localStorage.setItem('dharani_phone_owner', cleanMobile);
-          } catch (e) {}
-        }
-
-        const isMyNumber = Boolean(cleanMobile && deviceOwnerMobile && cleanMobile === deviceOwnerMobile);
-
-        if (isMobile && isMyNumber && otpStr) {
-          // Mobile view + My Number only: auto-fill OTP and auto-verify
-          setOtpValue(otpStr);
-          if (realOtpInputRef.current) realOtpInputRef.current.value = otpStr;
-          setTimeout(() => {
-            if (!isVerifyingRef.current) {
-              handleVerifyOtp(otpStr);
-            }
-          }, 800);
-        } else {
-          // Someone else's number OR Desktop view: user manually enters OTP
-          setOtpValue('');
-          if (realOtpInputRef.current) realOtpInputRef.current.value = '';
-        }
+        // Clear OTP field and wait for SMS autofill or manual entry.
+setOtpValue('');
+if (realOtpInputRef.current) {
+  realOtpInputRef.current.value = '';
+}
 
         setOtpAttempt(prev => prev + 1);
         setTimeout(() => realOtpInputRef.current?.focus(), 150);
@@ -232,38 +201,14 @@ export default function Login() {
         otpUserIdRef.current = userId;
         setResendTimer(30);
 
-        const receivedOtp = data.otp || data.data?.otp || data.code || data.user?.otp || data.otp_code;
-        const otpStr = receivedOtp ? String(receivedOtp).replace(/\D/g, '').slice(0, 6) : '';
+        
+setSuccessMsg('New OTP sent successfully to your mobile number.');
 
-        const isMobile = isMobileDeviceOrView();
-
-        let deviceOwnerMobile = '';
-        try {
-          deviceOwnerMobile = localStorage.getItem('dharani_phone_owner') || '';
-        } catch (e) {}
-
-        if (!deviceOwnerMobile && currentMobile) {
-          deviceOwnerMobile = currentMobile;
-          try {
-            localStorage.setItem('dharani_phone_owner', currentMobile);
-          } catch (e) {}
-        }
-
-        const isMyNumber = Boolean(currentMobile && deviceOwnerMobile && currentMobile === deviceOwnerMobile);
-
-        setSuccessMsg('New OTP sent successfully to your mobile number.');
-        if (isMobile && isMyNumber && otpStr) {
-          setOtpValue(otpStr);
-          if (realOtpInputRef.current) realOtpInputRef.current.value = otpStr;
-          setTimeout(() => {
-            if (!isVerifyingRef.current) {
-              handleVerifyOtp(otpStr);
-            }
-          }, 800);
-        } else {
-          setOtpValue('');
-          if (realOtpInputRef.current) realOtpInputRef.current.value = '';
-        }
+// Clear previous OTP and wait for the new SMS autofill.
+setOtpValue('');
+if (realOtpInputRef.current) {
+  realOtpInputRef.current.value = '';
+}
 
         setOtpAttempt(prev => prev + 1);
         setTimeout(() => realOtpInputRef.current?.focus(), 150);
@@ -432,9 +377,9 @@ export default function Login() {
 
         {/* Left Side (Image) - Hidden on Mobile */}
         <div className="login-modal-left">
-          <img src={heartImg} alt="Dharani Herbbals" className="desktop-hero-img" />
+          <img src={heartImg} alt="Dharani Herbals" className="desktop-hero-img" />
           <div className="desktop-hero-overlay">
-            <div className="login-modal-brand"><h2>Dharani Herbbals</h2></div>
+            <div className="login-modal-brand"><h2>Dharani Herbals</h2></div>
             <h1 className="login-modal-title">Experience The Goodness Of Nature</h1>
             <p className="login-modal-subtitle">
               Authentic Siddha formulations with carefully sourced herbs for your daily wellness.
@@ -444,7 +389,7 @@ export default function Login() {
 
         {/* Hero Image - Hidden on Desktop */}
         <div className="login-modal-hero">
-          <img src={heartImg} alt="Dharani Herbbals" className="login-hero-img" />
+          <img src={heartImg} alt="Dharani Herbals" className="login-hero-img" />
         </div>
 
         {/* Right Side (White) */}
@@ -454,11 +399,11 @@ export default function Login() {
               <BrandLogoVideo variant="mobile-nav" />
               <div className="mobile-login-brand-text">
                 <span className="mobile-brand-line1">Dharani</span>
-                <span className="mobile-brand-line2">Herbbals<span className="brand-reg">®</span></span>
+                <span className="mobile-brand-line2">Herbals<span className="brand-reg">®</span></span>
               </div>
             </div>
             <h2 className="welcome-text">
-              {language === 'ta' ? 'தரணி ஹெர்பல்ஸிற்கு நல்வரவு!' : 'Welcome To Dharani Herbbals!'}
+              {language === 'ta' ? 'தரணி ஹெர்பல்ஸிற்கு நல்வரவு!' : 'Welcome To Dharani Herbals!'}
             </h2>
 
             <form onSubmit={showOtp ? handleVerifyOtp : handleSendOtp}>

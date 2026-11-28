@@ -614,3 +614,291 @@
   }
 }
 
+
+
+/* ==========================================================================
+   SMALLER SHOPPING CART (added at bottom - nothing above was removed)
+   Boxes, image, buttons, fonts and paddings are reduced on all screens.
+   ========================================================================== */
+.cart-page-title {
+  font-size: 1.9rem;
+}
+.cart-page-subtitle {
+  font-size: 0.92rem;
+}
+.cart-page-header {
+  margin-bottom: 18px;
+}
+
+.cart-page-content {
+  gap: 20px;
+  grid-template-columns: 1fr 340px;
+}
+
+.cart-items-section {
+  padding: 18px 20px;
+  border-radius: 18px;
+}
+.cart-items-header {
+  padding-bottom: 10px;
+  font-size: 0.78rem;
+}
+.cart-page-item {
+  padding: 14px 0;
+}
+.cart-item-product {
+  gap: 12px;
+}
+.cart-img-box {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+}
+.cart-item-info h3 {
+  font-size: 0.98rem;
+  margin-bottom: 3px;
+}
+.cart-item-price-unit {
+  font-size: 0.88rem;
+}
+.cart-item-quantity {
+  gap: 6px;
+}
+.cart-qty-spinner {
+  padding: 3px;
+  gap: 8px;
+}
+.cart-qty-spinner button {
+  width: 28px;
+  height: 28px;
+}
+.cart-qty-spinner button svg {
+  width: 14px;
+  height: 14px;
+}
+.cart-qty-spinner span {
+  width: 20px;
+  font-size: 0.95rem;
+}
+.btn-cart-remove {
+  font-size: 0.78rem;
+}
+.btn-cart-remove svg {
+  width: 14px;
+  height: 14px;
+}
+.cart-item-total-price {
+  font-size: 1rem;
+}
+
+.cart-shipping-progress-card {
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+}
+.cart-shipping-progress-header {
+  font-size: 0.84rem;
+  margin-bottom: 8px;
+}
+.cart-summary-card {
+  padding: 18px 18px;
+  border-radius: 18px;
+}
+.summary-title {
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+}
+.cart-pincode-box {
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 12px;
+}
+.summary-row {
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+}
+.summary-divider {
+  margin: 12px 0;
+}
+.summary-row.total-row {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+}
+.btn-cart-checkout {
+  padding: 12px;
+  font-size: 1rem;
+}
+.summary-secure-badges {
+  margin-top: 12px;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 1050px) {
+  .cart-page-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cart-page-title {
+    font-size: 1.45rem;
+  }
+  .cart-page-subtitle {
+    font-size: 0.85rem;
+  }
+  .cart-items-section {
+    padding: 10px 12px;
+    border-radius: 14px;
+  }
+  .cart-page-item {
+    grid-template-columns: 64px 1fr;
+    gap: 6px 12px;
+    padding: 12px 0;
+  }
+  .cart-img-box {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+  }
+  .cart-item-info h3 {
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+  }
+  .cart-item-price-unit {
+    font-size: 0.82rem;
+  }
+  .cart-item-quantity {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .cart-qty-spinner button {
+    width: 26px;
+    height: 26px;
+  }
+  .cart-qty-spinner span {
+    width: 18px;
+    font-size: 0.88rem;
+  }
+  .cart-item-total {
+    padding-top: 0;
+  }
+  .cart-item-total-price {
+    font-size: 0.95rem;
+  }
+  .cart-summary-card {
+    padding: 14px 12px;
+    border-radius: 14px;
+  }
+  .summary-title {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+  }
+  .btn-cart-checkout {
+    padding: 11px;
+    font-size: 0.95rem;
+  }
+}
+
+
+/* ==========================================================================
+   CART IMAGE FIT FIX (added at bottom - nothing above removed)
+   Image now fills the square box fully - no white space on left / right.
+   ========================================================================== */
+.cart-page-item .cart-img-box {
+  position: relative;
+  overflow: hidden;
+  background: #f8fafc;
+  aspect-ratio: 1 / 1;
+}
+.cart-page-item .cart-img-box img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+/* ==========================================================================
+   CART ITEM ALIGNMENT FIX (Desktop & Mobile)
+   ========================================================================== */
+
+/* Desktop: Balanced column widths & clean vertical alignment */
+.cart-items-header,
+.cart-page-item {
+  grid-template-columns: minmax(0, 1fr) 140px 110px;
+  column-gap: 16px;
+}
+
+.cart-item-product {
+  min-width: 0;
+  align-items: center;
+}
+
+.cart-item-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cart-item-info h3 {
+  word-break: break-word;
+}
+
+.cart-item-quantity {
+  justify-content: center;
+  align-items: center;
+}
+
+.cart-item-total {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Mobile: Compact 2-row card alignment beside the thumbnail */
+@media (max-width: 640px) {
+  .cart-page-item {
+    grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 10px 12px;
+    align-items: center;
+  }
+
+  .cart-img-box {
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    width: 72px;
+    height: 72px;
+    align-self: start;
+  }
+
+  .cart-item-info {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+  }
+
+  /* Row 2 left: Quantity spinner + Remove button */
+  .cart-item-quantity {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding-right: 80px; /* Leaves clean space for total price on the right */
+  }
+
+  /* Row 2 right: Item total aligned inline with quantity controls */
+  .cart-item-total {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+    justify-self: end;
+    align-self: center;
+    text-align: right;
+  }
+}

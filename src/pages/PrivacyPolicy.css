@@ -916,3 +916,18 @@
     padding: 20px 16px;
   }
 }
+
+
+/* Sub-headings inside long policy cards (added for the updated policy text) */
+.policy-sub-title {
+  margin: 22px 0 8px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #173D2B;
+}
+.policy-sub-title:first-of-type {
+  margin-top: 10px;
+}
+.policy-card ul li strong {
+  color: #173D2B;
+}

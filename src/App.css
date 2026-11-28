@@ -46,6 +46,10 @@ html, body {
 }
 
 @media (max-width: 768px) {
+  .app-container.has-mobile-bottom-nav {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
   .main-content {
     padding: 0;
   }
@@ -96,7 +100,7 @@ html, body {
 @media (max-width: 768px) {
   .wishlist-toast {
     top: auto;
-    bottom: 80px;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
     right: 12px;
     left: 12px;
     transform: translateY(120px);
@@ -121,4 +125,21 @@ html, body {
     height: 16px;
     flex-shrink: 0;
   }
+}
+
+
+
+/* src/index.css */
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-page: #FFFFFF;
+}
+
+html,
+body,
+#root,
+.app-container,
+main,
+section {
+  background-color: #FFFFFF !important;
 }
