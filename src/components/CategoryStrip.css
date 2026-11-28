@@ -635,3 +635,157 @@
         box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06) !important;
     }
 }
+
+/* ==========================================================================
+   MOBILE-ONLY BALANCED TYPOGRAPHY, SPACING & RESPONSIVE SIZING (<= 768px)
+   Desktop layout (> 768px) remains 100% unchanged.
+   Placed after late base rules so padding/pod sizing are never clobbered.
+   ========================================================================== */
+@media (max-width: 768px) {
+  .category-strip-container {
+    padding: 12px 8px 10px 8px;
+    margin: 2px 0 8px 0;
+  }
+
+  .cat-strip-header-wrap {
+    margin-bottom: 10px;
+    padding: 0 6px;
+  }
+
+  .cat-strip-title {
+    font-size: 1.04rem;
+    line-height: 1.25;
+    margin-top: 2px;
+  }
+
+  .cat-strip-badge {
+    padding: 2px 9px;
+    font-size: 0.6rem;
+  }
+
+  .category-strip-scroll {
+    gap: 10px;
+    padding: 4px 10px 10px 10px;
+    scroll-padding-inline: 10px;
+  }
+
+  .category-arch-card {
+    width: 104px;
+    min-width: 104px;
+    height: 146px;
+    border-radius: 32px 32px 16px 16px;
+  }
+
+  .cat-img-pod,
+  .cat-img-pod-all {
+    height: 92px;
+    padding: 8px 10px 4px 10px;
+    transform: none;
+    overflow: hidden;
+  }
+
+  .cat-product-img {
+    max-height: 80px;
+    transform: scale(1) !important;
+  }
+
+  .category-arch-card:hover .cat-product-img {
+    transform: scale(1) !important;
+  }
+
+  .cat-all-hero-circle {
+    width: 56px;
+    height: 56px;
+    gap: 2px;
+  }
+
+  .cat-all-badge-text {
+    font-size: 0.64rem;
+    letter-spacing: 0.5px;
+  }
+
+  .cat-label-pill {
+    margin: auto 5px 7px 5px;
+    width: calc(100% - 10px);
+    padding: 4px 6px;
+    font-size: 0.66rem;
+    line-height: 1.15;
+    gap: 3px;
+  }
+
+  .cat-label-arrow {
+    width: 14px;
+    height: 14px;
+  }
+
+  .cat-label-arrow svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+/* Compact Mobile Phones (<= 420px) */
+@media (max-width: 420px) {
+  .category-strip-container {
+    padding: 10px 6px 8px 6px;
+    margin: 0 0 6px 0;
+  }
+
+  .cat-strip-header-wrap {
+    margin-bottom: 8px;
+  }
+
+  .cat-strip-title {
+    font-size: 0.96rem;
+  }
+
+  .category-strip-scroll {
+    gap: 8px;
+    padding: 4px 8px 8px 8px;
+    scroll-padding-inline: 8px;
+  }
+
+  .category-arch-card {
+    width: 96px;
+    min-width: 96px;
+    height: 136px;
+    border-radius: 28px 28px 14px 14px;
+  }
+
+  .cat-img-pod,
+  .cat-img-pod-all {
+    height: 86px;
+    padding: 6px 8px 2px 8px;
+  }
+
+  .cat-product-img {
+    max-height: 74px;
+  }
+
+  .cat-all-hero-circle {
+    width: 50px;
+    height: 50px;
+  }
+
+  .cat-all-hero-circle .cat-sparkle-anim {
+    width: 18px;
+    height: 18px;
+  }
+
+  .cat-all-badge-text {
+    font-size: 0.6rem;
+  }
+
+  .cat-label-pill {
+    margin: auto 4px 6px 4px;
+    width: calc(100% - 8px);
+    padding: 3.5px 5px;
+    font-size: 0.62rem;
+    gap: 2px;
+  }
+
+  .cat-label-arrow {
+    width: 13px;
+    height: 13px;
+  }
+}
