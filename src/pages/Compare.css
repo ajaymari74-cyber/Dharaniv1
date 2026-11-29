@@ -104,9 +104,12 @@
 /* ---------- Control Bar ---------- */
 .cmp-control-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
   background: var(--cmp-surface);
   border: 1px solid var(--cmp-border);
   border-radius: 16px;
@@ -118,8 +121,14 @@
 .cmp-control-left,
 .cmp-control-right {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+}
+
+.cmp-control-right {
+  margin-left: auto;
 }
 
 .cmp-count-pill {
@@ -197,6 +206,8 @@
   padding: 6px 12px;
   border-radius: 999px;
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .cmp-clear-btn {
@@ -211,6 +222,8 @@
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* ---------- Product Shelf (Desktop Sticky) ---------- */
@@ -304,27 +317,54 @@
 }
 
 .cmp-image-frame {
-  width: 132px;
-  height: 132px;
+  position: relative;
+  width: clamp(118px, 12vw, 148px);
+  aspect-ratio: 1 / 1;
+  height: auto;
   border-radius: 16px;
-  background: radial-gradient(circle at 50% 45%, #ffffff 45%, #f1f6f3 100%);
+  background: #ffffff;
   border: 1px solid #e6eee9;
-  padding: 10px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 10px;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
-.cmp-image-frame img {
+.cmp-image-frame img.smart-cart-ambient {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center center;
+  filter: blur(14px) saturate(1.15);
+  transform: scale(1.22);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cmp-image-frame img:not(.smart-cart-ambient) {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
   transition: transform 0.25s ease;
 }
 
-.cmp-card-link:hover .cmp-image-frame img {
+.cmp-image-frame img.is-contain-mode {
+  object-fit: contain;
+}
+
+.cmp-card-link:hover .cmp-image-frame img:not(.smart-cart-ambient) {
   transform: scale(1.05);
 }
 
@@ -613,18 +653,40 @@
 }
 
 .cmp-selected-chip-img {
+  position: relative;
   width: 46px;
   height: 46px;
   border-radius: 12px;
   background: #ffffff;
-  padding: 4px;
+  padding: 0;
   border: 1px solid var(--cmp-border);
+  overflow: hidden;
   flex-shrink: 0;
 }
 
-.cmp-selected-chip-img img {
+.cmp-selected-chip-img img.smart-cart-ambient {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  filter: blur(10px) saturate(1.15);
+  transform: scale(1.22);
+  opacity: 0.9;
+  z-index: 0;
+}
+
+.cmp-selected-chip-img img:not(.smart-cart-ambient) {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.cmp-selected-chip-img img.is-contain-mode {
   object-fit: contain;
 }
 
@@ -741,14 +803,40 @@
     min-width: 0;
   }
 
-  .cmp-dock-item img {
-    width: 28px;
-    height: 28px;
-    object-fit: contain;
+  .cmp-dock-thumb {
+    position: relative;
+    width: 32px;
+    height: 32px;
     background: #ffffff;
-    border-radius: 6px;
-    padding: 2px;
+    border-radius: 8px;
+    overflow: hidden;
     flex-shrink: 0;
+  }
+
+  .cmp-dock-thumb img.smart-cart-ambient {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(8px) saturate(1.15);
+    transform: scale(1.22);
+    opacity: 0.9;
+    z-index: 0;
+  }
+
+  .cmp-dock-thumb img:not(.smart-cart-ambient) {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+  }
+
+  .cmp-dock-thumb img.is-contain-mode {
+    object-fit: contain;
   }
 
   .cmp-dock-text {
@@ -772,27 +860,41 @@
     color: var(--cmp-emerald);
   }
 
-  /* Control Bar */
+  /* Control Bar — clean wrapping across all screen sizes so Clear button never clips */
   .cmp-control-bar {
-    padding: 8px 10px;
-    border-radius: 12px;
+    padding: 10px 12px;
+    border-radius: 14px;
     gap: 8px;
+  }
+
+  .cmp-control-left {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .cmp-control-right {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-left: 0;
   }
 
   .cmp-count-pill {
     font-size: 0.76rem;
-    padding: 4px 9px;
+    padding: 4px 10px;
   }
 
   .cmp-diff-toggle {
     font-size: 0.76rem;
-    gap: 5px;
+    gap: 6px;
   }
 
   .cmp-add-more-link,
   .cmp-clear-btn {
     font-size: 0.76rem;
-    padding: 5px 10px;
+    padding: 6px 12px;
+    min-height: 30px;
   }
 
   /* Un-stick the big product shelf on mobile so it doesn't eat screen space */
@@ -844,9 +946,10 @@
   }
 
   .cmp-image-frame {
-    width: 88px;
-    height: 88px;
-    padding: 6px;
+    width: clamp(92px, 27vw, 124px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    padding: 0;
     border-radius: 12px;
     margin-bottom: 8px;
   }

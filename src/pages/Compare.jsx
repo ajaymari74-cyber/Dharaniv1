@@ -30,6 +30,7 @@ import { getProductIngredients, getProductDirections } from '../data/productCata
 import { getVerifiedReviewData } from '../utils/productReviews';
 import SeoHead from '../components/SeoHead';
 import Footer from '../components/Footer';
+import SmartCartImage from '../components/SmartCartImage';
 import './Compare.css';
 
 const parsePriceNumber = (value) => {
@@ -164,7 +165,9 @@ export default function Compare() {
           <div className={`cmp-mobile-dock-grid cols-${cols}`}>
             {rows.map((r) => (
               <div key={r.id} className="cmp-dock-item">
-                <img src={r.image} alt="" />
+                <div className="cmp-dock-thumb">
+                  <SmartCartImage src={r.image} alt="" />
+                </div>
                 <div className="cmp-dock-text">
                   <span className="cmp-dock-name">{r.name}</span>
                   <span className="cmp-dock-price">{r.price}</span>
@@ -208,7 +211,7 @@ export default function Compare() {
             {cols === 1 && (
               <div className="cmp-selected-chip">
                 <div className="cmp-selected-chip-img">
-                  <img src={rows[0].image} alt={rows[0].name} />
+                  <SmartCartImage src={rows[0].image} alt={rows[0].name} />
                 </div>
                 <div className="cmp-selected-chip-info">
                   <span className="cmp-selected-chip-tag">Selected (1/{MAX_COMPARE_ITEMS})</span>
@@ -283,10 +286,9 @@ export default function Compare() {
 
                     <Link to={`/product/${r.id}`} className="cmp-card-link">
                       <div className="cmp-image-frame">
-                        <img
+                        <SmartCartImage
                           src={r.image}
                           alt={r.name}
-                          loading="lazy"
                           onError={(e) => {
                             e.currentTarget.onerror = null;
                             e.currentTarget.src = '/logo.png';
